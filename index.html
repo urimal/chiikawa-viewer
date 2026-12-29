@@ -1437,7 +1437,7 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 
   function lbToggleZoom(){
     if (lb.scale > 1.05) resetLbZoom(true);
-    else { lb.scale = 2.5; lb.tx = 0; lb.ty = 0; applyLbTransform(true); }
+    else { lb.scale = 1.8; lb.tx = 0; lb.ty = 0; applyLbTransform(true); }
   }
 
   function lbZoomAt(clientX, clientY, targetScale){
@@ -1448,7 +1448,7 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
     var stage = $('#lbStage').getBoundingClientRect();
     var cx = stage.left + stage.width / 2;
     var cy = stage.top + stage.height / 2;
-    var s = targetScale || 2.5;
+    var s = targetScale || 1.8;
     lb.scale = s;
     if (typeof clientX === 'number' && typeof clientY === 'number'){
       lb.tx = (clientX - cx) * (1 - s);
@@ -1484,7 +1484,7 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
       if (!lb.open) return;
       if (Date.now() - (lb.lastTouchDbl || 0) < 500) return;
       if (e.target && e.target.closest && e.target.closest('button,a')) return;
-      lbZoomAt(e.clientX, e.clientY, 2.5);
+      lbZoomAt(e.clientX, e.clientY, 1.8);
     });
 
     stage.addEventListener('touchstart', function(e){
@@ -1556,7 +1556,7 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
             if (e.cancelable) e.preventDefault();
             lb.lastTouchDbl = now;
             lastTap.t = 0;
-            lbZoomAt(p.clientX, p.clientY, 2.5);
+            lbZoomAt(p.clientX, p.clientY, 1.8);
           } else {
             lastTap = { t: now, x: p.clientX, y: p.clientY };
           }
