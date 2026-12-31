@@ -559,6 +559,9 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
       <button id="btnMode" class="icon-btn" type="button" aria-label="보기 모드 바꾸기">
         <span id="modeIcon"></span><span id="modeLabel">한 화씩</span>
       </button>
+      <button id="btnHomeViewer" class="icon-btn" type="button" aria-label="홈으로 가기" title="홈으로 가기">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>
+      </button>
       <button id="btnBm" class="icon-btn" type="button" aria-label="북마크" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.4l2.6 5.5 6 .8-4.4 4.2 1.1 5.9L12 16.9 6.7 19.8l1.1-5.9L3.4 9.7l6-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
@@ -1846,6 +1849,7 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 
     $('#btnTocViewer').addEventListener('click', function(){ openToc('all'); });
     $('#btnMode').addEventListener('click', toggleMode);
+    $('#btnHomeViewer').addEventListener('click', showHome);
     $('#btnBm').addEventListener('click', function(){ toggleBookmark(state.current); });
     $('#btnPrev').addEventListener('click', goPrev);
     $('#btnNext').addEventListener('click', goNext);
