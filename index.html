@@ -218,6 +218,14 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .bm-btn.on{ color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
 .bm-btn.on svg path{ fill: currentColor; }
 .bm-btn:active{ transform: scale(.97); }
+.ep-foot-right{ display:inline-flex; align-items:center; gap:6px; }
+.ep-home-btn{
+  display:inline-flex; align-items:center; gap:5px; min-height:36px; padding: 0 11px;
+  border-radius: 11px; border: 1.5px solid var(--line); background: transparent;
+  font-weight:700; font-size:12.5px; color: var(--ink-2);
+  transition: transform .08s ease, background .12s ease;
+}
+.ep-home-btn:active{ transform: scale(.97); background: var(--accent-soft); }
 
 .reader-nav{
   position:fixed; left:0; right:0; bottom:0; z-index:30;
@@ -1012,8 +1020,24 @@ img{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
       toggleBookmark(ep.num);
     });
 
+    var rightGroup = document.createElement('div');
+    rightGroup.className = 'ep-foot-right';
+
+    var homeBtn = document.createElement('button');
+    homeBtn.type = 'button';
+    homeBtn.className = 'ep-home-btn no-tap';
+    homeBtn.setAttribute('aria-label', '홈으로 가기');
+    homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg><span>홈</span>';
+    homeBtn.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      showHome();
+    });
+
+    rightGroup.appendChild(homeBtn);
+    rightGroup.appendChild(bmBtn);
+
     foot.appendChild(srcA);
-    foot.appendChild(bmBtn);
+    foot.appendChild(rightGroup);
     art.appendChild(foot);
     return art;
   }
